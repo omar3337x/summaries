@@ -82,7 +82,7 @@
   function loadTags(cb){
     if(TAGS){cb(TAGS);return;}
     fetch(SITE+'data.js',{cache:'force-cache'}).then(function(r){return r.text();}).then(function(t){
-      var map={}, d=JSON.parse(t.slice(t.indexOf('{')));
+      var map={}, d=JSON.parse(t.slice(t.indexOf('{')).replace(/;\s*$/,''));
       (d.groups||[]).forEach(function(g){(g.items||[]).forEach(function(it){
         if(it.url){map[pathOf(it.url)]=it.tags||[];}
       });});
