@@ -45,11 +45,21 @@ main{padding:14px 16px 40px}
 .card .seen{color:#0b5f59;font-weight:700}
 .card .go{flex:0 0 auto;font-size:12px;color:var(--teal);font-weight:700;align-self:center;white-space:nowrap}
 .card .soon{flex:0 0 auto;font-size:11.5px;color:#a85a06;background:#fbf0e0;border:1px solid #e6cba0;border-radius:8px;padding:2px 7px;align-self:center}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.tag{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.tag[aria-pressed="true"]{background:var(--teal-soft);border-color:#9dcfc8;color:#0b5f59;font-weight:700}
+.card .tg{font-size:11px;color:#0b5f59;background:var(--teal-soft);border-radius:6px;padding:1px 6px}
 .empty{text-align:center;color:var(--muted);font-size:14px;padding:26px 0}
 footer{border-top:1px solid var(--line);padding:14px 16px 22px;font-size:12.5px;color:var(--muted);line-height:1.7}
 footer a{color:var(--teal)}
 footer .src{margin-top:6px}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ملخصاتي · كل الملخصات في مكان واحد">
+<meta property="og:description" content="فهرس ملخصات مصوّرة: قناة محمود عبد الوهاب وبلاي ليست الأودو V20 — بحث فوري، تقدّم، ووسوم.">
+<meta property="og:url" content="https://omar3337x.github.io/summaries/">
+<meta name="twitter:card" content="summary">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 </head>
 <body>
 <div class="app">
@@ -79,7 +89,7 @@ footer .src{margin-top:6px}
   var q=document.getElementById('q'),out=document.getElementById('out'),hits=document.getElementById('hits');
   var resumeBtn=document.getElementById('resume'),homeBtn=document.getElementById('home');
   var groups=(window.SUMMARIES&&window.SUMMARIES.groups)||[];
-  var view='home', searchLoaded=false, SEARCH=null;
+  var view='home', searchLoaded=false, SEARCH=null, activeTags={};
 
   function seenMap(){try{return JSON.parse(localStorage.getItem('seen')||'{}');}catch(e){return {};}}
   function markSeen(url){try{var m=seenMap();m[url]=Date.now();localStorage.setItem('seen',JSON.stringify(m));
@@ -106,6 +116,7 @@ footer .src{margin-top:6px}
     var m=el('p','m');
     if(it.dur) m.appendChild(el('span',null,it.dur));
     if(it.extra) m.appendChild(el('span',null,it.extra));
+    (it.tags||[]).forEach(function(t){m.appendChild(el('span','tg',t));});
     if(seen&&it.url) m.appendChild(el('span','seen','✓ اتفتح'));
     if(m.childNodes.length) body.appendChild(m);
     a.appendChild(body);
@@ -144,6 +155,8 @@ footer .src{margin-top:6px}
     var shown=0;
     list.forEach(function(g){
       var items=g.items.filter(function(it){
+        var tsel=Object.keys(activeTags).filter(function(k){return activeTags[k];});
+        if(tsel.length){ var it2=(it.tags||[]); if(!tsel.every(function(t){return it2.indexOf(t)!==-1;})) return false; }
         if(!term) return true;
         if(norm(it.title).indexOf(term)!==-1||String(it.n)===term) return true;
         if(SEARCH&&it.url){var b=SEARCH[it.url];if(b&&norm(b).indexOf(term)!==-1)return true;}
@@ -152,6 +165,18 @@ footer .src{margin-top:6px}
       if(!items.length) return;
       shown+=items.length;
       var sec=el('section');
+      var tagSet={}; g.items.forEach(function(it){(it.tags||[]).forEach(function(t){tagSet[t]=1;});});
+      var tagKeys=Object.keys(tagSet).sort();
+      if(tagKeys.length){
+        var tr=el('div','tags');
+        tagKeys.forEach(function(t){
+          var b=el('button','tag',t); b.type='button';
+          b.setAttribute('aria-pressed', activeTags[t]?'true':'false');
+          b.onclick=function(){activeTags[t]=!activeTags[t];render();};
+          tr.appendChild(b);
+        });
+        sec.appendChild(tr);
+      }
       var head=el('div','ghead');
       head.appendChild(el('h2',null,g.title));
       head.appendChild(el('span','count',g.ready+' / '+g.total));
