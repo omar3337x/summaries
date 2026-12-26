@@ -59,3 +59,8 @@ html[data-theme="dark"] .x-side li.cur{background:#0f2f2c}
   figure.frame .shot{max-width:70%}
   .top{position:static}
 }
+
+/* الفريم بعرض عمود المحتوى، من غير تكبير فوق مقاس المصدر */
+.frame .shot{max-width:100%!important;width:-moz-fit-content!important;width:fit-content!important;margin:0 auto}
+.frame .shot img{width:auto!important;max-width:100%;max-height:70vh;height:auto;display:block}
+.frame figcaption{max-width:640px;margin:8px auto 0}
