@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بطاقة إنترفيو · ملخصاتي</title>
+<meta name="description" content="بطاقة إنترفيو: كل سؤال بإجابة 30 ثانية من ملخصات الفيديوهات.">
+<style>
+:root{--ink:#14161a;--muted:#6c7480;--line:#e3e4e8;--soft:#f7f6f3;--teal:#0f766e;--amber:#a85a06}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e2;color:var(--ink);font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.65}
+.app{max-width:760px;margin:0 auto;background:#fff;min-height:100vh;padding:18px 16px 60px;box-shadow:0 0 0 1px var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.top a{color:var(--teal);text-decoration:none;font-size:13px;font-weight:700}
+h1{font-size:21px;margin:6px 0 4px;line-height:1.4}
+.sub{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.disc{font-size:12.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 16px}
+.disc a{color:var(--teal)}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;page-break-inside:avoid;break-inside:avoid}
+.card .n{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.card h3{margin:4px 0 10px;font-size:17px;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:13px;border-radius:9px;padding:8px 12px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+button.p{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--amber);font-size:14px;min-width:56px;direction:ltr}
+.ans{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.ans.on{display:block}
+.ans .a{font-size:13.5px;color:#0b6b31;font-weight:700;margin:0 0 6px}
+.ans p{margin:0;font-size:14px;line-height:1.6}
+.list a{display:block;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.list a:hover{color:var(--teal)}
+@media print{body{background:#fff}.app{box-shadow:none;max-width:none;padding:0}.row,.top a,.printbtn{display:none!important}.ans{display:block!important}.card{border-color:#bbb}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a href="./">⌂ كل الملخصات</a>
+    <button type="button" class="printbtn" onclick="window.print()">🖨 اطبع البطاقة</button>
+  </div>
+  <h1 id="h">بطاقة إنترفيو</h1>
+  <p class="sub" id="sub">جاوب بصوت عالي في 30 ثانية، وبعدين شوف الإجابة.</p>
+  <p class="disc" id="disc">ملخصات غير رسمية، مش تابعة للقنوات ولا معتمدة منها.</p>
+  <div id="body"></div>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function pathOf(u){try{return new URL(u,location.href).pathname;}catch(e){return u;}}
+  var body=document.getElementById('body');
+  var D=window.SUMMARIES||{groups:[]};
+  var items=[]; (D.groups||[]).forEach(function(g){(g.items||[]).forEach(function(it){if(it.url)items.push(it);});});
+  var want=(/[?&]d=([^&]+)/.exec(location.search)||[])[1];
+  if(want) want=decodeURIComponent(want);
+  var hit=null;
+  items.forEach(function(it){ if(want && pathOf(it.url)===want) hit=it; });
+
+  if(!hit){
+    document.getElementById('h').textContent='بطاقات الإنترفيو';
+    document.getElementById('sub').textContent='اختار ملخص وذاكر أسئلته بصوت عالي في 30 ثانية.';
+    var h='<div class="list">';
+    items.forEach(function(it){ h+='<a href="?d='+encodeURIComponent(pathOf(it.url))+'">'+esc(it.title)+'</a>'; });
+    body.innerHTML=h+'</div>';
+    return;
+  }
+
+  function parseQ(html){
+    var doc=new DOMParser().parseFromString(html,'text/html'), out=[];
+    [].slice.call(doc.querySelectorAll('.q')).forEach(function(q){
+      var opts=[].slice.call(q.querySelectorAll('.opt')).map(function(o){return o.textContent.trim();});
+      var qt=(q.querySelector('.q-text')||q).textContent.replace(/^\s*\d+\s*/,'').trim();
+      if(opts.length) out.push({q:qt,opts:opts,a:parseInt(q.getAttribute('data-answer'),10),why:q.getAttribute('data-why')||''});
+    });
+    return out;
+  }
+
+  document.getElementById('h').textContent=hit.title;
+  body.innerHTML='<p class="sub">بجهّز الأسئلة…</p>';
+  fetch(hit.url,{cache:'force-cache'}).then(function(r){return r.text();}).then(function(t){
+    var qs=parseQ(t);
+    if(!qs.length){ body.innerHTML='<p class="disc">الملخص ده لسه مش جاهز.</p>'; return; }
+    document.getElementById('sub').textContent=qs.length+' سؤال · 30 ثانية لكل واحد';
+    document.getElementById('disc').innerHTML='ملخص غير رسمي، مش تابع للقناة ولا معتمد منها. الفيديو الأصلي: <a href="'+esc(hit.url)+'" target="_blank" rel="noopener">اضغط هنا</a>';
+    var h='';
+    qs.forEach(function(q,i){
+      h+='<div class="card"><div class="n">سؤال '+(i+1)+'</div><h3>'+esc(q.q)+'</h3>'+
+         '<div class="row"><button type="button" class="p t" data-i="'+i+'">▶ ابدأ 30 ثانية</button>'+
+         '<span class="timer" id="t'+i+'"></span>'+
+         '<button type="button" class="r" data-i="'+i+'">اعرض الإجابة</button></div>'+
+         '<div class="ans" id="a'+i+'"><p class="a">'+esc(q.opts[q.a])+'</p>'+(q.why?'<p>'+esc(q.why)+'</p>':'')+'</div></div>';
+    });
+    body.innerHTML=h;
+    body.addEventListener('click',function(e){
+      var t=e.target.closest('.t');
+      if(t){
+        var i=t.getAttribute('data-i'), el=document.getElementById('t'+i), left=30;
+        if(t._iv) clearInterval(t._iv);
+        el.textContent=left+' ث';
+        t._iv=setInterval(function(){
+          left--; el.textContent=left>0?left+' ث':'خلص الوقت ⏱';
+          if(left<=0){clearInterval(t._iv);t._iv=null;}
+        },1000);
+        return;
+      }
+      var r=e.target.closest('.r');
+      if(r) document.getElementById('a'+r.getAttribute('data-i')).classList.toggle('on');
+    });
+  }).catch(function(){ body.innerHTML='<p class="disc">مش قادر أفتح الملخص دلوقتي. جرّب تحديث الصفحة.</p>'; });
+})();
+</script>
+</body>
+</html>
