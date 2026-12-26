@@ -78,3 +78,6 @@
       .catch(function(){});
   }
 })();
+
+/* طبقة المذاكرة: ملف مستقل، بيتحمّل لوحده */
+(function(){var s=document.createElement('script');s.src='https://omar3337x.github.io/summaries/study.js';s.defer=true;document.head.appendChild(s);})();
