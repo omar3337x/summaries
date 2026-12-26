@@ -1,0 +1,61 @@
+.x-fab{position:fixed;z-index:60;border:1px solid rgba(0,0,0,.08);background:#fff;color:#14161a;border-radius:999px;width:40px;height:40px;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.x-fab-theme{bottom:126px;left:12px}
+.x-fab-copy{bottom:174px;left:12px}
+.x-fab-menu{bottom:78px;right:12px}
+.x-lightbox{position:fixed;inset:0;background:rgba(8,10,12,.92);z-index:90;display:none;align-items:center;justify-content:center;padding:12px}
+.x-lightbox.on{display:flex}
+.x-lightbox img{max-width:100%;max-height:100%;border-radius:8px;image-rendering:auto}
+.x-side{position:fixed;top:0;right:0;bottom:0;width:82%;max-width:340px;background:#fff;z-index:80;transform:translateX(105%);transition:transform .22s ease;box-shadow:-8px 0 24px rgba(0,0,0,.16);overflow:auto;padding:12px 12px 24px;font-size:13.5px}
+.x-side.on{transform:translateX(0)}
+.x-side-h{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px}
+.x-side-x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#6c7480}
+.x-side ul{list-style:none;margin:0;padding:0}
+.x-side li{border-bottom:1px solid #eee}
+.x-side li a{display:block;padding:8px 4px;color:#14161a;text-decoration:none;line-height:1.45}
+.x-side li.cur{background:#e6f2f0;border-radius:8px}
+.x-side li.cur a{font-weight:800;color:#0b5f59}
+.x-side li a.todo{color:#9aa1aa}
+.x-side-back{display:inline-block;margin-top:12px;color:#0f766e;font-weight:700;text-decoration:none}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#0f1115;color:#e8eaed}
+html[data-theme="dark"] .app{background:#15181d;box-shadow:0 0 0 1px #23272e}
+html[data-theme="dark"] .top{background:rgba(21,24,29,.97);border-color:#23272e}
+html[data-theme="dark"] .take{background:#1b1f25;border-color:#23272e;color:#cfd4da}
+html[data-theme="dark"] .disc{background:#1b1f25;border-color:#23272e;color:#aeb6bf}
+html[data-theme="dark"] .nav{background:rgba(21,24,29,.98);border-color:#23272e}
+html[data-theme="dark"] .btn{background:#1b1f25;color:#e8eaed;border-color:#2b313a}
+html[data-theme="dark"] .btn.primary{background:#0f766e;border-color:#0f766e;color:#fff}
+html[data-theme="dark"] .opt{background:#1b1f25;border-color:#2b313a;color:#e8eaed}
+html[data-theme="dark"] .replay{background:#1b1f25;border-color:#2b313a;color:#aeb6bf}
+html[data-theme="dark"] .x-fab{background:#1b1f25;color:#e8eaed;border-color:#2b313a}
+html[data-theme="dark"] .x-side{background:#15181d;color:#e8eaed}
+html[data-theme="dark"] .x-side li a{color:#e8eaed}
+html[data-theme="dark"] .x-side li{border-color:#23272e}
+html[data-theme="dark"] .x-side li.cur{background:#0f2f2c}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){color-scheme:dark}
+  html:not([data-theme="light"]) body{background:#0f1115;color:#e8eaed}
+  html:not([data-theme="light"]) .app{background:#15181d;box-shadow:0 0 0 1px #23272e}
+  html:not([data-theme="light"]) .top{background:rgba(21,24,29,.97);border-color:#23272e}
+  html:not([data-theme="light"]) .take{background:#1b1f25;border-color:#23272e;color:#cfd4da}
+  html:not([data-theme="light"]) .disc{background:#1b1f25;border-color:#23272e;color:#aeb6bf}
+  html:not([data-theme="light"]) .nav{background:rgba(21,24,29,.98);border-color:#23272e}
+  html:not([data-theme="light"]) .btn{background:#1b1f25;color:#e8eaed;border-color:#2b313a}
+  html:not([data-theme="light"]) .btn.primary{background:#0f766e;border-color:#0f766e;color:#fff}
+  html:not([data-theme="light"]) .opt{background:#1b1f25;border-color:#2b313a;color:#e8eaed}
+  html:not([data-theme="light"]) .replay{background:#1b1f25;border-color:#2b313a;color:#aeb6bf}
+  html:not([data-theme="light"]) .x-fab{background:#1b1f25;color:#e8eaed;border-color:#2b313a}
+  html:not([data-theme="light"]) .x-side{background:#15181d;color:#e8eaed}
+  html:not([data-theme="light"]) .x-side li a{color:#e8eaed}
+  html:not([data-theme="light"]) .x-side li{border-color:#23272e}
+  html:not([data-theme="light"]) .x-side li.cur{background:#0f2f2c}
+}
+@media print{
+  .nav,.x-fab,.x-side,.homefab,.seriesnav,.x-lightbox,.replay,.disc a{display:none!important}
+  body{background:#fff}
+  .app{box-shadow:none;max-width:none}
+  .slide{display:block!important;page-break-after:always;break-after:page;padding:10px 0}
+  .slide .a{animation:none!important;opacity:1!important;transform:none!important}
+  figure.frame .shot{max-width:70%}
+  .top{position:static}
+}
