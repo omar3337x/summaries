@@ -48,7 +48,7 @@
 
   /* ---------- الفهرس الجانبي ---------- */
   if(sid){
-    fetch('https://omar3337x.github.io/summaries/series/'+sid+'.json',{cache:'force-cache'})
+    fetch('https://omar3337x.github.io/summaries/series-'+sid+'.json',{cache:'force-cache'})
       .then(function(r){return r.json();})
       .then(function(s){
         var btn=document.createElement('button');
