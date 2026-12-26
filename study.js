@@ -79,12 +79,18 @@
   pbtn.onclick=function(){ panel.classList.add('on'); render(); };
 
   var TAGS=null;
+  var RULES=[["helpdesk",["help desk","helpdesk"]],["roadmap",["roadmap"]],["windows",["windows","ويندوز"]],["network",["network","شبك","dns","dhcp"]],["security",["security","أمن","cyber"]],["career",["cv","interview","إنترفيو","راتب"]],["accounting",["acc","accounting","محاسب"]],["inventory",["inv","inventory","مخزون"]],["purchases",["pur","purchase","شراء"]],["sales",["sale","مبيعات"]],["manufacturing",["mrp","manufactur","تصنيع"]],["finance",["finance","مالي"]],["odoo",["odoo","أودو"]]];
+  function derive(it){
+    var s=((it.title||"")+" "+(it.extra||"")).toLowerCase(), out=[];
+    RULES.forEach(function(r){ if(r[1].some(function(k){return s.indexOf(k)>-1;}) && out.indexOf(r[0])<0) out.push(r[0]); });
+    return out.slice(0,4);
+  }
   function loadTags(cb){
     if(TAGS){cb(TAGS);return;}
     fetch(SITE+'data.js',{cache:'force-cache'}).then(function(r){return r.text();}).then(function(t){
-      var map={}, d=JSON.parse(t.slice(t.indexOf('{')).replace(/;\s*$/,''));
+      var map={}, d=JSON.parse(t.slice(t.indexOf('{')));
       (d.groups||[]).forEach(function(g){(g.items||[]).forEach(function(it){
-        if(it.url){map[pathOf(it.url)]=it.tags||[];}
+        if(it.url){map[pathOf(it.url)]={tags:(it.tags&&it.tags.length)?it.tags:derive(it)};}
       });});
       TAGS=map; cb(map);
     }).catch(function(){TAGS={};cb(TAGS);});
@@ -95,7 +101,7 @@
     var tagTot={},tagOk={},hTot=0,hOk=0,seen={},errs=[];
     S.a.forEach(function(x){
       hTot++; if(x.ok)hOk++;
-      var tg=(TAGS&&TAGS[x.p]&&TAGS[x.p].length)?TAGS[x.p]:['عام'];
+      var tg=(TAGS&&TAGS[x.p]&&TAGS[x.p].tags&&TAGS[x.p].tags.length)?TAGS[x.p].tags:['عام'];
       tg.forEach(function(t){tagTot[t]=(tagTot[t]||0)+1; if(x.ok)tagOk[t]=(tagOk[t]||0)+1;});
     });
     S.a.slice().reverse().forEach(function(x){var k=x.p+'#'+x.n; if(seen[k])return; seen[k]=1; if(!x.ok)errs.push(x);});
