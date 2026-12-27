@@ -196,3 +196,19 @@ html[data-theme="dark"] .x-side li.cur{background:#0f2f2c}
   h2{font-size:16.5px}
   .lede,p,li{font-size:13px}
 }
+
+/* v8: app-like mobile shell — safe areas, 44px touch targets, full-width cards */
+@media (max-width:640px){
+  html{-webkit-text-size-adjust:100%}
+  body{overscroll-behavior-y:contain}
+  .top{padding-top:calc(env(safe-area-inset-top) + 6px)!important}
+  .nav{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}
+  .btn{min-height:48px}
+  .opt{min-height:44px;display:flex;align-items:center}
+  .x-fab-menu{min-width:44px;min-height:44px}
+  .x-side{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  figure,figure.frame,figure.frame .shot,.take,.disc,.opt{width:100%;max-width:100%}
+  figure.frame{margin-left:0;margin-right:0}
+  .take,.disc{border-radius:clamp(8px,2.4vw,12px)}
+  .slide{gap:0}
+}
