@@ -2,201 +2,648 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ملخصاتي · كل الملخصات في مكان واحد</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخصات كورس Odoo Consultant V20 · إبراهيم رمضان</title>
 <style>
-:root{--ink:#14161a;--muted:#6c7480;--line:#e3e4e8;--soft:#f7f6f3;--card:#fff;--teal:#0f766e;--teal-soft:#e6f2f0}
+:root{--ink:#14161a;--muted:#6c7480;--line:#e3e4e8;--soft:#f7f6f3;--card:#fff;--teal:#0f766e;--teal-soft:#e6f2f0;--amber:#a85a06;--amber-soft:#fbf0e0;--amber-line:#e6cba0}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#e9e7e2;color:var(--ink);font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.65}
-.app{max-width:760px;margin:0 auto;min-height:100vh;background:var(--card);box-shadow:0 0 0 1px var(--line)}
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:12px 16px 10px}
-h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.2px}
-.sub{margin:2px 0 10px;font-size:12.5px;color:var(--muted)}
-.search{position:relative}
-.search input{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:11px 40px 11px 14px;font:inherit;font-size:15px;color:var(--ink)}
-.search input:focus{outline:2px solid var(--teal-soft);border-color:var(--teal)}
-.search .ico{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.row2{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn.primary{background:var(--teal-soft);border-color:#9dcfc8;color:#0b5f59}
-.btn.ghost{color:var(--muted);font-weight:600}
-.btn[hidden]{display:none!important}
-.hits{font-size:12.5px;color:var(--muted);margin-inline-start:auto;font-variant-numeric:tabular-nums}
-main{padding:14px 16px 40px}
-.cat{display:block;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:#fff;text-decoration:none;color:inherit;cursor:pointer}
-.cat:hover{border-color:#9dcfc8;background:#fbfdfd}
-.cat h2{margin:0;font-size:17.5px;font-weight:800}
-.cat .note{font-size:12.5px;color:var(--muted);margin:4px 0 10px}
-.cat .bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden;margin-bottom:8px}
-.cat .bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
-.cat .nums{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.cat .nums b{color:var(--ink)}
-.ghead{display:flex;align-items:baseline;gap:8px;margin:0 0 10px}
-.ghead h2{font-size:16.5px;margin:0;font-weight:800}
-.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
-.card{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff;text-decoration:none;color:inherit}
-.card.ready:hover{border-color:#9dcfc8;background:#fbfdfd}
-.card .n{flex:0 0 auto;min-width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--muted);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.card.ready .n{background:var(--teal-soft);color:#0b5f59}
-.card .t{font-size:14.5px;line-height:1.5;margin:0}
-.card.ready .t{font-weight:600}
-.card .m{font-size:12px;color:var(--muted);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.card .seen{color:#0b5f59;font-weight:700}
-.card .go{flex:0 0 auto;font-size:12px;color:var(--teal);font-weight:700;align-self:center;white-space:nowrap}
-.card .soon{flex:0 0 auto;font-size:11.5px;color:#a85a06;background:#fbf0e0;border:1px solid #e6cba0;border-radius:8px;padding:2px 7px;align-self:center}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.tag{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
-.tag[aria-pressed="true"]{background:var(--teal-soft);border-color:#9dcfc8;color:#0b5f59;font-weight:700}
-.card .tg{font-size:11px;color:#0b5f59;background:var(--teal-soft);border-radius:6px;padding:1px 6px}
-.empty{text-align:center;color:var(--muted);font-size:14px;padding:26px 0}
-footer{border-top:1px solid var(--line);padding:14px 16px 22px;font-size:12.5px;color:var(--muted);line-height:1.7}
-footer a{color:var(--teal)}
-footer .src{margin-top:6px}
+body{margin:0;background:#e9e7e2;color:var(--ink);font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;background:var(--card);min-height:100vh;box-shadow:0 0 0 1px var(--line)}
+header{padding:22px 18px 14px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 4px}
+h1{font-size:23px;line-height:1.35;margin:0 0 6px;font-weight:800;letter-spacing:-.2px}
+.sub{font-size:14px;color:var(--muted);margin:0}
+.sub a{color:var(--teal);text-decoration:none}
+.prog{display:flex;align-items:center;gap:10px;margin:14px 0 0}
+.track{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar{height:100%;background:var(--teal);border-radius:3px;width:1%}
+.pnum{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+section{padding:8px 18px 30px}
+ul.list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+li.row{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fff}
+li.row.done{border-color:#9dcfc8;background:#fbfefd}
+.n{flex:0 0 auto;width:25px;height:25px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:1px}
+li.row.done .n{background:var(--teal);border-color:var(--teal);color:#fff}
+.body{flex:1;min-width:0}
+.t{font-size:14px;font-weight:700;line-height:1.5;margin:0;direction:ltr;text-align:right}
+li.row.done .t a{color:var(--ink);text-decoration:none}
+li.row.done .t a:hover{color:var(--teal)}
+.meta{font-size:12px;color:var(--muted);margin:3px 0 0;display:flex;gap:9px}
+.badge{flex:0 0 auto;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px;margin-top:2px}
+.badge.ready{background:var(--teal-soft);color:#0b5f59;border:1px solid #9dcfc8}
+.badge.todo{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+footer{padding:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--teal);text-decoration:none}
 </style>
-<meta property="og:type" content="website">
-<meta property="og:title" content="ملخصاتي · كل الملخصات في مكان واحد">
-<meta property="og:description" content="فهرس ملخصات مصوّرة: قناة محمود عبد الوهاب وبلاي ليست الأودو V20 — بحث فوري، تقدّم، ووسوم.">
-<meta property="og:url" content="https://omar3337x.github.io/summaries/">
-<meta name="twitter:card" content="summary">
-<link rel="sitemap" type="application/xml" href="sitemap.xml">
 </head>
 <body>
-<div class="app">
-  <header>
-    <h1>ملخصاتي</h1>
-    <p class="sub">ملخصات مصوّرة لفيديوهات شرح — كل ملخص في صفحة، والبحث فوري.</p>
-    <div class="search">
-      <span class="ico">⌕</span>
-      <input id="q" type="search" placeholder="ابحث في العناوين أو جوه الملخصات…" autocomplete="off" aria-label="بحث في الملخصات">
-    </div>
-    <div class="row2">
-      <button class="btn primary" id="resume" type="button" hidden>▶ كمّل من حيث وقفت</button>
-      <button class="btn ghost" id="home" type="button" hidden>← الرئيسية</button>
-      <span class="hits" id="hits"></span>
-    </div>
-  </header>
-  <main id="out"></main>
-  <footer>
-    <div>ملاحظات غير رسمية من فيديوهات الشرح، مش تابعة لأصحابها ولا معتمدة منهم. الشرح مكتوب كمذكرات للمذاكرة، والحقوق الأصلية لأصحاب الفيديوهات.</div>
-    <div class="src">المصادر: <a href="https://www.youtube.com/@mahmoudabdulwahhab" target="_blank" rel="noopener">قناة محمود عبد الوهاب</a> · <a href="https://www.youtube.com/channel/UCshyGyneIiahRqACrU8sLSw" target="_blank" rel="noopener">قناة إبراهيم رمضان</a> · <a href="https://youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">بلاي ليست الأودو V20</a></div>
-  </footer>
+<div class="wrap">
+<header>
+  <p class="kicker">بلاي ليست · 97 فيديو</p>
+  <h1>كورس إستشاري أودو · Odoo Consultant V20</h1>
+  <p class="sub">إبراهيم رمضان / COA · <a href="https://youtube.com/playlist?list=PLOpP_QF5i1B8">البلاي ليست الأصلية</a></p>
+  <div class="prog">
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <span class="pnum" id="pnum">1 / 97</span>
+  </div>
+</header>
+<section>
+  <ul class="list">
+    <li class="row done">
+      <span class="n">1</span>
+      <div class="body"><p class="t"><a href="01-intro.html">[INTRO] Who is Ibrahim Ramadan? Introduction to the Odoo Consultant V20 Course</a></p>
+      <p class="meta"><span>4:01</span><span>INTRO</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">2</span>
+      <div class="body"><p class="t"><a href="02-why-odoo.html">[Part 1 | ACC] Why Odoo? Comparison with SAP and Oracle and the course plan</a></p>
+      <p class="meta"><span>12:58</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">3</span>
+      <div class="body"><p class="t"><a href="03-odoo-database.html">[Part 2 | ACC] Creating an Odoo Database, Editions, and Subscriptions</a></p>
+      <p class="meta"><span>23:42</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">4</span>
+      <div class="body"><p class="t"><a href="04-users-permissions.html">[Part 3 | ACC] System Interface, Users, Permissions, and Developer Mode</a></p>
+      <p class="meta"><span>24:51</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">5</span>
+      <div class="body"><p class="t"><a href="05-localization-taxes.html">[Part 4 | ACC] Fiscal Localization and Taxes in Egypt, Saudi Arabia, and the UAE</a></p>
+      <p class="meta"><span>12:07</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">6</span>
+      <div class="body"><p class="t"><a href="06-accounting-basics.html">[Part 5 | ACC] Financial Accounting Basics, the Accounting Equation, and Financial Statements | O...</a></p>
+      <p class="meta"><span>26:51</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">7</span>
+      <div class="body"><p class="t"><a href="07-chart-of-accounts.html">[Part 6 | ACC] Understanding the Chart of Accounts in Odoo</a></p>
+      <p class="meta"><span>38:18</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">8</span>
+      <div class="body"><p class="t"><a href="08-ai-chart-of-accounts.html">[Part 7 | ACC] How I Made AI Create a Chart of Accounts for Me</a></p>
+      <p class="meta"><span>7:37</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">9</span>
+      <div class="body"><p class="t"><a href="09-q-and-a.html">[Part 8 | ACC] Q&A: Users, Permissions, and Learning Tips</a></p>
+      <p class="meta"><span>15:15</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">10</span>
+      <div class="body"><p class="t"><a href="10-import-chart-of-accounts.html">[Part 9 | ACC] Importing Chart of Accounts, Parent ID Issues + Data Cleaning with AI | Odoo Consu...</a></p>
+      <p class="meta"><span>42:03</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">11</span>
+      <div class="body"><p class="t"><a href="11-accounting-cycle.html">[Part 10 | ACC] The Accounting Cycle, Double-Entry, and Accrual Basis</a></p>
+      <p class="meta"><span>5:10</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">12</span>
+      <div class="body"><p class="t"><a href="12-journals.html">[Part 11 | ACC] Journals, Sales Journal, and Credit Notes</a></p>
+      <p class="meta"><span>6:44</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">13</span>
+      <div class="body"><p class="t"><a href="13-invoices-and-bills.html">[Part 12 | ACC] Creating Customer Invoices, Vendor Bills, and Manual Journal Entries Step-by-Step...</a></p>
+      <p class="meta"><span>38:45</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row done">
+      <span class="n">14</span>
+      <div class="body"><p class="t"><a href="14-financial-reporting.html">[Part 13 | ACC] Mastering Financial Reporting in Odoo 17 | Income Statement, Balance Sheet, and A...</a></p>
+      <p class="meta"><span>11:48</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">15</span>
+      <div class="body"><p class="t"><a href="15-student-qa.html">[Part 14 | ACC] Student Discussion: Real-World Practical Questions | Odoo Consultant V20</a></p>
+      <p class="meta"><span>18:47</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">16</span>
+      <div class="body"><p class="t"><a href="16-service-company-case.html">[Part 15 | ACC] Real-World Case Study: Service Company on Odoo 20 | 100% Practical Work, No Theory</a></p>
+      <p class="meta"><span>1:44</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">17</span>
+      <div class="body"><p class="t"><a href="17-analytic-accounts.html">[Part 16 | ACC] The client has 50 revenue accounts open! We solved it with one account and Analytics</a></p>
+      <p class="meta"><span>12:47</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">18</span>
+      <div class="body"><p class="t"><a href="18-analytic-invoices.html">[Part 17 | ACC] How much does each course generate? Analytics on customer invoices</a></p>
+      <p class="meta"><span>9:12</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">19</span>
+      <div class="body"><p class="t"><a href="19-marketing-distribution.html">[Part 18 | ACC] Automatically Distribute Marketing Expenses Across Courses</a></p>
+      <p class="meta"><span>13:52</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">20</span>
+      <div class="body"><p class="t"><a href="20-customer-tags.html">[Part 19 | ACC] Automatically Assign Analytic Accounts in Odoo Using Customer Tags</a></p>
+      <p class="meta"><span>7:55</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">21</span>
+      <div class="body"><p class="t"><a href="21-analytic-mandatory.html">[Part 20 | ACC] Analytic Plans Tricks: When Is It Mandatory and When Is It Optional?</a></p>
+      <p class="meta"><span>11:03</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">22</span>
+      <div class="body"><p class="t"><a href="22-bank-cash-journals.html">[Part 21 | ACC] Bank & Cash Journals: Set Them Up Correctly from the Start</a></p>
+      <p class="meta"><span>19:39</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">23</span>
+      <div class="body"><p class="t"><a href="23-customer-payments.html">[Part 22 | ACC] Collect Payments from Customers to the Bank | Step-by-Step</a></p>
+      <p class="meta"><span>14:33</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">24</span>
+      <div class="body"><p class="t"><a href="24-suspense-account.html">[Part 23 | ACC] Why Didn't the Money Go Directly to the Bank? Suspense Account</a></p>
+      <p class="meta"><span>15:57</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">25</span>
+      <div class="body"><p class="t"><a href="25-partial-payments.html">[Part 24 | ACC] Did the customer pay part of the invoice? Partial payments and reconciliation</a></p>
+      <p class="meta"><span>18:18</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">26</span>
+      <div class="body"><p class="t"><a href="26-odoo-community-qa.html">[Part 25 | ACC] Important Questions and Tricks in Odoo 20 - Discussion with the Odoo Community</a></p>
+      <p class="meta"><span>20:52</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">27</span>
+      <div class="body"><p class="t"><a href="27-bank-cash-tasks.html">[Part 26 | ACC] Bank, Cash, and Petty Cash Accountant Tasks</a></p>
+      <p class="meta"><span>1:33</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">28</span>
+      <div class="body"><p class="t"><a href="28-internal-transfer.html">[Part 27 | ACC] How to Properly Transfer Money from Bank to Cash: Internal Transfer</a></p>
+      <p class="meta"><span>22:15</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">29</span>
+      <div class="body"><p class="t"><a href="29-petty-cash-custody.html">[Part 28 | ACC] Petty Cash: Employee-Specific Custody</a></p>
+      <p class="meta"><span>6:39</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">30</span>
+      <div class="body"><p class="t"><a href="30-reconciliation-models.html">[Part 29 | ACC] Reconciliation Models: Automating Site and Bank Expenses</a></p>
+      <p class="meta"><span>7:42</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">31</span>
+      <div class="body"><p class="t"><a href="31-reconciliation-tricks.html">[Part 30 | ACC] Reconciliation Models Tricks: Percentages, Analytics, and Descriptions</a></p>
+      <p class="meta"><span>9:10</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">32</span>
+      <div class="body"><p class="t"><a href="32-batch-payments.html">[Part 31 | ACC] Batch Payments: Collect multiple invoices in a single payment</a></p>
+      <p class="meta"><span>7:13</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">33</span>
+      <div class="body"><p class="t"><a href="33-excel-import.html">[Part 32 | ACC] Import Bank and Cash Transactions from an Excel Sheet Instead of Manual Entry</a></p>
+      <p class="meta"><span>6:19</span><span>ACC</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">34</span>
+      <div class="body"><p class="t"><a href="34-trading-intro.html">[Part 33 | INV] Trading Companies on Odoo 20: From Inventory to Gross Profit</a></p>
+      <p class="meta"><span>4:01</span><span>INV</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">35</span>
+      <div class="body"><p class="t"><a href="35-cogs-gross-profit.html">[Part 34 | INV] Trading or Service? Differences in Accounting and COGS</a></p>
+      <p class="meta"><span>25:14</span><span>INV</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">36</span>
+      <div class="body"><p class="t"><a href="36-perpetual-vs-periodic.html">[Part 35 | INV] الجرد المستمر ولا الدوري؟ وإزاي Odoo بيسجل تكلفة المبيعات لوحده</a></p>
+      <p class="meta"><span>9:18</span><span>INV</span></p></div>
+      <span class="badge ready">جاهز</span>
+    </li>
+    <li class="row">
+      <span class="n">37</span>
+      <div class="body"><p class="t">[Part 36 | INV] Organize Your Warehouse the Right Way: Warehouses and Locations | Odoo Consultant...</p>
+      <p class="meta"><span>6:30</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">38</span>
+      <div class="body"><p class="t">[Part 37 | INV] Operation Types: Receiving, Issuing, and Internal Transfers in the Warehouse | Od...</p>
+      <p class="meta"><span>7:46</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">39</span>
+      <div class="body"><p class="t">[Part 38 | INV] FIFO or AVCO? Product Category and Correct Inventory Costing</p>
+      <p class="meta"><span>26:28</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">40</span>
+      <div class="body"><p class="t">[Part 39 | INV] How to create and properly track a Storable Product</p>
+      <p class="meta"><span>8:07</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">41</span>
+      <div class="body"><p class="t">[Part 40 | INV] Complete Procurement Cycle: From Purchase Order to Receipt to Vendor Bill | Odoo ...</p>
+      <p class="meta"><span>17:15</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">42</span>
+      <div class="body"><p class="t">[Part 41 | INV] Complete Sales Cycle: From Sales Order to Delivery and COGS</p>
+      <p class="meta"><span>10:01</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">43</span>
+      <div class="body"><p class="t">[Part 42 | PUR] Odoo 20 Purchase Module: Why It Matters Even for Service Companies | Odoo Consult...</p>
+      <p class="meta"><span>5:31</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">44</span>
+      <div class="body"><p class="t">[Part 43 | PUR] Purchase Agreements: Lock in Vendor Prices with Long-Term Agreements | Odoo Consu...</p>
+      <p class="meta"><span>17:16</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">45</span>
+      <div class="body"><p class="t">[Part 44 | PUR] Call for Tenders: How to Choose the Best Quote from Multiple Suppliers | Odoo Con...</p>
+      <p class="meta"><span>13:00</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">46</span>
+      <div class="body"><p class="t">[Part 45 | PUR] Vendor Warnings: Warn or Block Purchases from Unreliable Vendors</p>
+      <p class="meta"><span>5:20</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">47</span>
+      <div class="body"><p class="t">[Part 46 | PUR] PO Approval: Purchase Order Approvals per Financial Regulations | Odoo Consultant...</p>
+      <p class="meta"><span>12:55</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">48</span>
+      <div class="body"><p class="t">[Part 47 | PUR] 3-Way Matching: Only Pay Suppliers for What You've Actually Received | Odoo Consu...</p>
+      <p class="meta"><span>13:01</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">49</span>
+      <div class="body"><p class="t">[Part 48 | PUR] Dropshipping: From Supplier Directly to Customer Without Inventory | Odoo Consult...</p>
+      <p class="meta"><span>12:29</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">50</span>
+      <div class="body"><p class="t">[Part 49 | PUR] Complete Purchase Configuration</p>
+      <p class="meta"><span>3:41</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">51</span>
+      <div class="body"><p class="t">[Part 50 | PUR] Vendor Data: Coding and Uploading Thousands of Vendors via Excel</p>
+      <p class="meta"><span>21:17</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">52</span>
+      <div class="body"><p class="t">[Part 51 | PUR] Product Coding: Procurement or Accounting Responsibility?</p>
+      <p class="meta"><span>3:05</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">53</span>
+      <div class="body"><p class="t">[Part 52 | PUR] Dashboard, Purchase Reports, and Custom Reports</p>
+      <p class="meta"><span>22:06</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">54</span>
+      <div class="body"><p class="t">[Part 53 | PUR] Partner Expenses: How to Charge a Portion of a Supplier Invoice to a Partner's Cu...</p>
+      <p class="meta"><span>6:14</span><span>PUR</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">55</span>
+      <div class="body"><p class="t">[Part 54 | INV] Inventory in Odoo 20: Stock Shortages, Surpluses, and Accounting Impact | Odoo Co...</p>
+      <p class="meta"><span>22:57</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">56</span>
+      <div class="body"><p class="t">[Part 55 | INV] Scrap and Customer Gifts: Inventory and Accounting Treatment</p>
+      <p class="meta"><span>23:30</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">57</span>
+      <div class="body"><p class="t">[Part 56 | INV] Reordering Rules: Reordering Point and Automatic Replenishment</p>
+      <p class="meta"><span>23:03</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">58</span>
+      <div class="body"><p class="t">[Part 57 | INV] Putaway Rules: Automatically Route Each Product to its Location Upon Receipt | Od...</p>
+      <p class="meta"><span>11:36</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">59</span>
+      <div class="body"><p class="t">[Part 58 | INV] Subcontracting Service: Selling a service fulfilled by a vendor | Odoo Consultant...</p>
+      <p class="meta"><span>9:55</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">60</span>
+      <div class="body"><p class="t">[Part 59 | INV] Consignment: Consignment Goods in Odoo 20</p>
+      <p class="meta"><span>10:04</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">61</span>
+      <div class="body"><p class="t">[Part 60 | INV] Inventory in the Balance Sheet Without Interim Accounts</p>
+      <p class="meta"><span>28:01</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">62</span>
+      <div class="body"><p class="t">[Part 61 | INV] Single Intermediary Account for Stock Variation like Odoo 19</p>
+      <p class="meta"><span>25:07</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">63</span>
+      <div class="body"><p class="t">[Part 62 | INV] Interim Accounts in Odoo 20 Made Simple</p>
+      <p class="meta"><span>31:54</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">64</span>
+      <div class="body"><p class="t">[Part 63 | INV] Customer Returns and Operation Types in Odoo 20</p>
+      <p class="meta"><span>25:24</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">65</span>
+      <div class="body"><p class="t">[Part 64 | INV] Batch & Wave Transfers: What’s New in Odoo 20</p>
+      <p class="meta"><span>19:44</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">66</span>
+      <div class="body"><p class="t">[Part 65 | INV] Advanced Batch Tips: Automatic Batch Creation</p>
+      <p class="meta"><span>8:33</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">67</span>
+      <div class="body"><p class="t">[Part 66 | INV] Units of Measure & Packagings: Selling by Carton and Piece</p>
+      <p class="meta"><span>6:40</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">68</span>
+      <div class="body"><p class="t">[Part 67 | INV] Serial Numbers: Track Each Item and Its Cost in Odoo 20</p>
+      <p class="meta"><span>12:44</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">69</span>
+      <div class="body"><p class="t">[Part 68 | INV] Lots & Expiration Dates: Managing Expiration Dates in Odoo 20</p>
+      <p class="meta"><span>12:06</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">70</span>
+      <div class="body"><p class="t">[Part 69 | INV] FEFO Removal Strategy: First Expired, First Out</p>
+      <p class="meta"><span>3:36</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">71</span>
+      <div class="body"><p class="t">[Part 70 | INV] Multi-Step Routes: Inter-Warehouse Transfers via Transit</p>
+      <p class="meta"><span>18:35</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">72</span>
+      <div class="body"><p class="t">[Part 71 | INV] Barcode App: Mobile Scanning for Receiving</p>
+      <p class="meta"><span>16:47</span><span>INV</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">73</span>
+      <div class="body"><p class="t">[Part 72 | IMP] Import Operations and Landed Cost: The True Cost of a Shipment</p>
+      <p class="meta"><span>61:39</span><span>IMP</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">74</span>
+      <div class="body"><p class="t">[Part 73 | IMP] Currency Exchange Differences: Paying Foreign Vendors in USD in Odoo 20 | Odoo Co...</p>
+      <p class="meta"><span>27:11</span><span>IMP</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">75</span>
+      <div class="body"><p class="t">GMT20261108 192331 Recording 1366x720</p>
+      <p class="meta"><span>10:12</span><span>OTHER</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">76</span>
+      <div class="body"><p class="t">[Part 75 | SALES] Quotation Templates and Quote Builder</p>
+      <p class="meta"><span>12:48</span><span>SALES</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">77</span>
+      <div class="body"><p class="t">[Part 76 | SALES] Pricelists: Discounts, Profit Margins, and Cost Plus</p>
+      <p class="meta"><span>16:04</span><span>SALES</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">78</span>
+      <div class="body"><p class="t">[Part 77 | SALES] Product Variants: Size, Color, and Grid Entry</p>
+      <p class="meta"><span>19:31</span><span>SALES</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">79</span>
+      <div class="body"><p class="t">[Part 78 | SALES] Creating Dynamic and Never Variables and Custom Values ​​</p>
+      <p class="meta"><span>27:26</span><span>SALES</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">80</span>
+      <div class="body"><p class="t">[Part 79 | SALES] Combo Products and Package Deals</p>
+      <p class="meta"><span>8:16</span><span>SALES</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">81</span>
+      <div class="body"><p class="t">[Part 80 | SALES] Upselling: When the customer receives more than they ordered</p>
+      <p class="meta"><span>1:29</span><span>SALES</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">82</span>
+      <div class="body"><p class="t">[Part 81 | FA] Inventory or Fixed Asset? Intent Determines the Classification (IAS 16) | Odoo Con...</p>
+      <p class="meta"><span>9:44</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">83</span>
+      <div class="body"><p class="t">[Part 82 | FA] Depreciation and Accumulated Depreciation Simply Explained: Why Is It a Non-Cash E...</p>
+      <p class="meta"><span>15:33</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">84</span>
+      <div class="body"><p class="t">[Part 83 | FA] Odoo Subscription and Software: Intangible Asset or Expense?</p>
+      <p class="meta"><span>8:12</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">85</span>
+      <div class="body"><p class="t">[Part 84 | FA] Asset Chart of Accounts in Odoo 20 and Useful Life: Who Determines It? | Odoo Cons...</p>
+      <p class="meta"><span>14:56</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">86</span>
+      <div class="body"><p class="t">[Part 85 | FA] Asset Models and Depreciation Methods: Straight-Line, Declining Balance, and No De...</p>
+      <p class="meta"><span>16:52</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">87</span>
+      <div class="body"><p class="t">[Part 86 | FA] Workshop Q&A: Capitalization Threshold, Materiality, and Substance Over Form | Odo...</p>
+      <p class="meta"><span>9:34</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">88</span>
+      <div class="body"><p class="t">[Part 87 | FA] Purchasing Assets via Vendor Bill in Odoo 20 and Depreciation Entries | Odoo Consu...</p>
+      <p class="meta"><span>13:14</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">89</span>
+      <div class="body"><p class="t">[Part 88 | FA] Net Book Value and Depreciation Schedule</p>
+      <p class="meta"><span>9:53</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">90</span>
+      <div class="body"><p class="t">[Part 89 | FA] Prorata: How to depreciate an asset purchased mid-year?</p>
+      <p class="meta"><span>9:18</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">91</span>
+      <div class="body"><p class="t">[Part 90 | FA] Fixed Asset Invoice without Product and Splitting Lines into Multiple Assets | Odo...</p>
+      <p class="meta"><span>8:05</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">92</span>
+      <div class="body"><p class="t">[Part 91 | FA] Assets Under Construction and Converting Them to Fixed Assets in Odoo 20 | Odoo Co...</p>
+      <p class="meta"><span>11:44</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">93</span>
+      <div class="body"><p class="t">[Part 92 | FA] Capitalization, Revaluation, and Adjusting Useful Life</p>
+      <p class="meta"><span>17:34</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">94</span>
+      <div class="body"><p class="t">[Part 93 | FA] Asset Disposal and the Difference Between Depreciation and Impairment | Odoo Consu...</p>
+      <p class="meta"><span>6:13</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">95</span>
+      <div class="body"><p class="t">[Part 94 | FA] Selling Fixed Assets and Automatic Profit or Loss Calculation</p>
+      <p class="meta"><span>8:14</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">96</span>
+      <div class="body"><p class="t">[Part 95 | FA] Importing Legacy Assets (Opening Balances) and Salvage Value</p>
+      <p class="meta"><span>11:23</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+    <li class="row">
+      <span class="n">97</span>
+      <div class="body"><p class="t">[Part 96 | FA] Workshop Q&A: Non-Recoverable Asset Tax and Closing Drafts</p>
+      <p class="meta"><span>9:41</span><span>FA</span></p></div>
+      <span class="badge todo">لسه</span>
+    </li>
+  </ul>
+</section>
+<footer>
+  كل ملخص مبني على النص الكامل للفيديو، والأسلوب واحد في كل الصفحات.
+</footer>
 </div>
-<script src="data.js"></script>
 <script>
 (function(){
-  var norm=function(s){return (s||'').replace(/[\u064B-\u0652\u0670]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ـ/g,'').toLowerCase();};
-  var q=document.getElementById('q'),out=document.getElementById('out'),hits=document.getElementById('hits');
-  var resumeBtn=document.getElementById('resume'),homeBtn=document.getElementById('home');
-  var groups=(window.SUMMARIES&&window.SUMMARIES.groups)||[];
-  var view='home', searchLoaded=false, SEARCH=null, activeTags={};
-
-  function seenMap(){try{return JSON.parse(localStorage.getItem('seen')||'{}');}catch(e){return {};}}
-  function markSeen(url){try{var m=seenMap();m[url]=Date.now();localStorage.setItem('seen',JSON.stringify(m));
-    var t=allItems().filter(function(x){return x.url===url;})[0];
-    if(t) localStorage.setItem('last',JSON.stringify({url:url,title:t.title}));}catch(e){}}
-  function allItems(){var a=[];groups.forEach(function(g){a=a.concat(g.items);});return a;}
-  function loadSearch(cb){
-    if(searchLoaded){ if(cb) cb(); return; }
-    searchLoaded=true;
-    var s=document.createElement('script'); s.src='search.js';
-    s.onload=function(){SEARCH=window.SEARCH||{}; if(cb) cb();};
-    s.onerror=function(){SEARCH={};};
-    document.head.appendChild(s);
-  }
-  function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
-
-  function card(it,seen){
-    var a=document.createElement(it.url?'a':'div');
-    a.className='card'+(it.url?' ready':'');
-    if(it.url){a.href=it.url;a.addEventListener('click',function(){markSeen(it.url);});}
-    a.appendChild(el('span','n',it.n));
-    var body=el('div');
-    body.appendChild(el('p','t',it.title));
-    var m=el('p','m');
-    if(it.dur) m.appendChild(el('span',null,it.dur));
-    if(it.extra) m.appendChild(el('span',null,it.extra));
-    (it.tags||[]).forEach(function(t){m.appendChild(el('span','tg',t));});
-    if(seen&&it.url) m.appendChild(el('span','seen','✓ اتفتح'));
-    if(m.childNodes.length) body.appendChild(m);
-    a.appendChild(body);
-    a.appendChild(it.url?el('span','go','افتح ←'):el('span','soon','لسه'));
-    return a;
-  }
-
-  function catCard(g){
-    var c=el('div','cat');
-    c.appendChild(el('h2',null,g.title));
-    c.appendChild(el('p','note',g.note));
-    var bar=el('div','bar'), i=el('i');
-    i.style.width=Math.round(g.ready/g.total*100)+'%';
-    bar.appendChild(i); c.appendChild(bar);
-    var nums=el('div','nums');
-    var r=el('span'); r.innerHTML='جاهز <b>'+g.ready+'</b> من '+g.total; nums.appendChild(r);
-    nums.appendChild(el('span',null,Math.round(g.ready/g.total*100)+'%'));
-    c.appendChild(nums);
-    c.addEventListener('click',function(){ view=g.id; loadSearch(); render(); window.scrollTo(0,0); });
-    return c;
-  }
-
-  function render(){
-    var term=norm(q.value.trim()), seen=seenMap();
-    out.innerHTML=''; homeBtn.hidden=(view==='home');
-    var last=null; try{last=JSON.parse(localStorage.getItem('last')||'null');}catch(e){}
-    resumeBtn.hidden=!last;
-    if(last){ resumeBtn.textContent='▶ كمّل: '+last.title.slice(0,34)+'…'; resumeBtn.onclick=function(){markSeen(last.url);location.href=last.url;}; }
-
-    if(view==='home' && !term){
-      groups.forEach(function(g){out.appendChild(catCard(g));});
-      hits.textContent=allItems().length+' ملخص';
-      return;
-    }
-    var list=groups.filter(function(g){return view==='home'||view===g.id;});
-    var shown=0;
-    list.forEach(function(g){
-      var items=g.items.filter(function(it){
-        var tsel=Object.keys(activeTags).filter(function(k){return activeTags[k];});
-        if(tsel.length){ var it2=(it.tags||[]); if(!tsel.every(function(t){return it2.indexOf(t)!==-1;})) return false; }
-        if(!term) return true;
-        if(norm(it.title).indexOf(term)!==-1||String(it.n)===term) return true;
-        if(SEARCH&&it.url){var b=SEARCH[it.url];if(b&&norm(b).indexOf(term)!==-1)return true;}
-        return false;
-      });
-      if(!items.length) return;
-      shown+=items.length;
-      var sec=el('section');
-      var tagSet={}; g.items.forEach(function(it){(it.tags||[]).forEach(function(t){tagSet[t]=1;});});
-      var tagKeys=Object.keys(tagSet).sort();
-      if(tagKeys.length){
-        var tr=el('div','tags');
-        tagKeys.forEach(function(t){
-          var b=el('button','tag',t); b.type='button';
-          b.setAttribute('aria-pressed', activeTags[t]?'true':'false');
-          b.onclick=function(){activeTags[t]=!activeTags[t];render();};
-          tr.appendChild(b);
-        });
-        sec.appendChild(tr);
-      }
-      var head=el('div','ghead');
-      head.appendChild(el('h2',null,g.title));
-      head.appendChild(el('span','count',g.ready+' / '+g.total));
-      sec.appendChild(head);
-      items.forEach(function(it){sec.appendChild(card(it,seen[it.url]));});
-      out.appendChild(sec);
-    });
-    if(!shown) out.appendChild(el('p','empty','مفيش ملخص بالكلمة دي. جرّب كلمة تانية.'));
-    hits.textContent=term?(shown+' نتيجة'):(list[0]?list[0].items.length+' ملخص':'');
-  }
-
-  q.addEventListener('focus',function(){loadSearch(render);});
-  q.addEventListener('input',function(){
-    if(!searchLoaded){loadSearch(render);} else render();
-    if(view!=='home') { /* keep current group */ }
-  });
-  homeBtn.addEventListener('click',function(){view='home';q.value='';render();window.scrollTo(0,0);});
-  render();
+  var ready=document.querySelectorAll('.badge.ready').length;
+  var total=document.querySelectorAll('li.row').length;
+  document.getElementById('pnum').textContent=ready+' / '+total;
+  document.getElementById('bar').style.width=(ready/total*100)+'%';
 })();
 </script>
-<script src="https://omar3337x.github.io/summaries/warmup.js" defer></script>
 </body>
 </html>
