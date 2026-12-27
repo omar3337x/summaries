@@ -146,3 +146,13 @@ html[data-theme="dark"] .x-side li.cur{background:#0f2f2c}
   .btn{font-size:12.5px!important;padding:10px 4px!important}
   .x-fab-menu{width:34px!important;height:34px!important;right:6px!important;font-size:15px!important}
 }
+
+/* v6: nothing may widen the page — wrap long latin/code lines, comfy side padding */
+@media (max-width:640px){
+  p,li,dd,dt,figcaption,summary,h2,h3,h4,.lede,.take,.disc,.kicker,.en,.q-text,.opt,.why{overflow-wrap:anywhere;word-break:break-word}
+  code,pre,kbd,samp,.mono{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
+  .slide svg{overflow:hidden}
+  main{padding-left:16px!important;padding-right:16px!important}
+  .take,.disc{padding-left:12px;padding-right:12px}
+  .opt{padding-left:12px;padding-right:12px}
+}
