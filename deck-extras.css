@@ -111,3 +111,16 @@ html[data-theme="dark"] .x-side li.cur{background:#0f2f2c}
   .x-fab-copy{bottom:176px;width:36px;height:36px}
   figure.frame figcaption{padding-bottom:2px}
 }
+
+/* v3: compact mobile fab row above the nav, no stacking over content */
+@media (max-width:640px){
+  .x-fab{top:auto;width:36px;height:36px;font-size:15px;bottom:calc(78px + env(safe-area-inset-bottom));box-shadow:0 3px 10px rgba(0,0,0,.12)}
+  .x-fab-theme{left:10px}
+  .x-fab-copy{left:52px}
+  .x-fab-study{left:94px}
+  .x-fab-menu{right:10px;left:auto;bottom:calc(78px + env(safe-area-inset-bottom))}
+  .homefab{display:none!important}
+  .brand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100vw - 110px)}
+  .seriesnav{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  figure.frame figcaption{padding-bottom:0;margin-bottom:14px}
+}
