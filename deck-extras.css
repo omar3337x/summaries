@@ -104,3 +104,10 @@ html[data-theme="dark"] .x-side li.cur{background:#0f2f2c}
   .lede{font-size:14.5px}
   .disc{font-size:11px}
 }
+
+@media (max-width:640px){
+  .x-fab-menu{right:auto;left:10px;bottom:88px;width:36px;height:36px;font-size:15px}
+  .x-fab-theme{bottom:132px;width:36px;height:36px}
+  .x-fab-copy{bottom:176px;width:36px;height:36px}
+  figure.frame figcaption{padding-bottom:2px}
+}
