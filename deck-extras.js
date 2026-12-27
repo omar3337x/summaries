@@ -167,3 +167,29 @@
   function run(){ try{ walk(document.querySelector('.app')||document.body); }catch(e){} }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();
+
+/* v13: لو محتوى الرسمة (SVG) بيخرج عن الـviewBox، وسّع الـviewBox بدل ما النص يطلع بره الشاشة */
+(function(){
+  function fix(){
+    var svgs=document.querySelectorAll('.slide svg');
+    for(var i=0;i<svgs.length;i++){
+      var s=svgs[i];
+      if((s.getAttribute('class')||'').indexOf('ov')>-1) continue;
+      var vb=(s.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
+      if(vb.length!==4||!vb[2]||!vb[3]) continue;
+      var b;
+      try{ b=s.getBBox(); }catch(e){ continue; }
+      if(!b||!b.width) continue;
+      var x0=Math.min(vb[0],Math.floor(b.x)), y0=Math.min(vb[1],Math.floor(b.y));
+      var x1=Math.max(vb[0]+vb[2],Math.ceil(b.x+b.width)), y1=Math.max(vb[1]+vb[3],Math.ceil(b.y+b.height));
+      var pad=2;
+      var nx=x0-pad, ny=y0-pad, nw=(x1-x0)+pad*2, nh=(y1-y0)+pad*2;
+      if(Math.abs(nx-vb[0])>1||Math.abs(ny-vb[1])>1||Math.abs(nw-vb[2])>1||Math.abs(nh-vb[3])>1){
+        s.setAttribute('viewBox', nx+' '+ny+' '+nw+' '+nh);
+      }
+    }
+  }
+  function run(){ try{ fix(); }catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(run,150); }); else setTimeout(run,150);
+  window.addEventListener('hashchange',function(){ setTimeout(run,400); });
+})();
