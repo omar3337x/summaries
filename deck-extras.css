@@ -64,3 +64,43 @@ html[data-theme="dark"] .x-side li.cur{background:#0f2f2c}
 .frame .shot{max-width:100%!important;width:-moz-fit-content!important;width:fit-content!important;margin:0 auto}
 .frame .shot img{width:auto!important;max-width:100%;max-height:70vh;height:auto;display:block}
 .frame figcaption{max-width:640px;margin:8px auto 0}
+
+/* ============ mobile / responsive (<=640px) ============ */
+@media (max-width:640px){
+  html,body{overflow-x:hidden}
+  .app{max-width:100%}
+  main{padding:12px 14px 156px}
+  .top{padding:8px 12px 6px}
+  .top-row{flex-wrap:nowrap;gap:8px}
+  .brand{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+  .count{flex:0 0 auto;white-space:nowrap;font-size:11.5px}
+  .seriesnav{font-size:11.5px;gap:6px}
+  h2{font-size:20px;line-height:1.45}
+  .lede{font-size:15px;line-height:1.75}
+  .kicker,.en{font-size:11.5px}
+  .disc{font-size:11.5px;line-height:1.7;padding:8px 9px;overflow-wrap:anywhere}
+  .take{font-size:14px;padding:9px 10px}
+  figure{margin:0 0 8px}
+  figure.frame{margin:10px 0}
+  .frame .shot{width:100%!important;max-width:100%!important;line-height:normal}
+  .frame .shot img{width:100%!important;max-height:none!important;height:auto!important}
+  figure.frame figcaption{font-size:12.5px;margin-top:8px;padding:0 2px;overflow-wrap:anywhere}
+  figcaption{font-size:12.5px;overflow-wrap:anywhere}
+  svg{max-width:100%}
+  .q-text{font-size:14.5px}
+  .opt{font-size:14px;padding:10px 12px}
+  .why{font-size:12.5px}
+  .nav{padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+  .btn{padding:12px 8px;font-size:14.5px}
+  .homefab{display:none!important}
+  .back{font-size:12.5px}
+  .score{font-size:13px}
+  .replay{font-size:12.5px}
+  .x-side{width:88%}
+}
+@media (max-width:400px){
+  main{padding:10px 12px 150px}
+  h2{font-size:19px}
+  .lede{font-size:14.5px}
+  .disc{font-size:11px}
+}
