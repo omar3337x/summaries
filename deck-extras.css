@@ -222,12 +222,24 @@ html[data-theme="dark"] .x-side li.cur{background:#0f2f2c}
  .x-side li a{padding:12px 6px}
 }
 
-
-/* v10: الحواف — الصفحات مفيهاش <main> فقاعدة main{padding} مكانت بتتطبق،
-   فالمحتوى كان بيلزق في الحواف والعناوين بتتقطع من اليمين في RTL */
+/* v10: الحواف — الصفحات مفيهاش فقاعدة main{padding} مكانت بتتطبق،
+ فالمحتوى كان بيلزق في الحواف والعناوين بتتقطع من اليمين في RTL */
 .app > .slide{padding:16px 16px 132px}
 main .slide{padding:0}
 @media (max-width:640px){
-  .app > .slide{padding:12px clamp(12px,3.6vw,18px) calc(148px + env(safe-area-inset-bottom))}
-  h2{font-size:clamp(17px,4.6vw,20px)!important;line-height:1.5;white-space:normal;overflow-wrap:break-word;letter-spacing:0}
+ .app > .slide{padding:12px clamp(12px,3.6vw,18px) calc(148px + env(safe-area-inset-bottom))}
+ h2{font-size:clamp(17px,4.6vw,20px)!important;line-height:1.5;white-space:normal;overflow-wrap:break-word;letter-spacing:0}
 }
+
+
+/* v11: السلايد اللي بيتفتح من لينك مباشر (hash) أو من "كمّل من آخر صفحة"
+   مبياخدش كلاس go، فأنيميشن .a بيفضل متوقف عند opacity:0 والكروت تبان مختفية */
+.slide.active .a{animation-play-state:running}
+.slide.active:not(.go) .a{animation-fill-mode:forwards}
+@media (prefers-reduced-motion:reduce){
+  .slide.active .a{animation:none!important;opacity:1!important;transform:none!important}
+}
+
+/* v12: عزل الـbidi داخل SVG بـtspan كان بيخلي نص الكروت يختفي في كروم؛
+   نرجّعه للسلوك الافتراضي ونسيب SVG من غير عزل */
+svg text tspan{unicode-bidi:normal!important;direction:inherit!important}
