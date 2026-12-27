@@ -184,7 +184,7 @@
       if(!b||!b.width) continue;
       var x0=Math.min(vb[0],Math.floor(b.x)), y0=Math.min(vb[1],Math.floor(b.y));
       var x1=Math.max(vb[0]+vb[2],Math.ceil(b.x+b.width)), y1=Math.max(vb[1]+vb[3],Math.ceil(b.y+b.height));
-      var pad=2;
+      var pad=6;
       var nx=x0-pad, ny=y0-pad, nw=(x1-x0)+pad*2, nh=(y1-y0)+pad*2;
       if(Math.abs(nx-vb[0])>1||Math.abs(ny-vb[1])>1||Math.abs(nw-vb[2])>1||Math.abs(nh-vb[3])>1){
         s.setAttribute('viewBox', nx+' '+ny+' '+nw+' '+nh);
@@ -197,6 +197,9 @@
     for(var k=0;k<sls.length;k++){ try{ fixSlide(sls[k]); }catch(e){} }
   }
   function run(){ try{ fix(); }catch(e){} }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(run,150); }); else setTimeout(run,150);
+  function later(ms){ setTimeout(run,ms); }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',function(){ later(150); later(900); later(2200); }); }
+  else { later(150); later(900); later(2200); }
+  if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ setTimeout(run,60); }); }
   window.addEventListener('hashchange',function(){ setTimeout(run,400); });
 })();
