@@ -124,3 +124,13 @@ html[data-theme="dark"] .x-side li.cur{background:#0f2f2c}
   .seriesnav{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   figure.frame figcaption{padding-bottom:0;margin-bottom:14px}
 }
+
+/* v4: mobile — no floating controls over text at all */
+@media (max-width:640px){
+  .x-ov{display:none!important}
+  .x-fab-theme,.x-fab-copy,.x-fab-study,.homefab{display:none!important}
+  .nav{padding-right:64px;padding-left:12px}
+  .x-fab-menu{position:fixed;right:8px;left:auto;bottom:calc(9px + env(safe-area-inset-bottom));width:44px;height:44px;font-size:17px;z-index:70}
+  main{padding-bottom:118px}
+  figure.frame figcaption{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+}
