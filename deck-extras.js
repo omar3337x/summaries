@@ -128,8 +128,11 @@
   /* 3) كمّل من آخر صفحة */
   var key='slide:'+location.pathname;
   try{
-    var saved=parseInt(localStorage.getItem(key)||'-1',10);
-    if(saved>0 && cur()===0){ go(saved); }
+    function restore(){
+      var saved=parseInt(localStorage.getItem(key)||'-1',10);
+      if(saved>0 && cur()===0){ location.hash=String(saved); }
+    }
+    restore(); setTimeout(restore,350); setTimeout(restore,1100);
     window.addEventListener('hashchange', function(){
       try{ localStorage.setItem(key, String(cur())); }catch(e){}
     });
