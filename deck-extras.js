@@ -141,10 +141,11 @@
 })();
 
 
-/* v10: bidi — عزل المصطلحات اللاتينية كوحدة واحدة جوه النص العربي */
+/* v12: bidi — عزل المصطلحات اللاتينية في HTML فقط (مش جوه SVG: <span> جوه <text> مبيترندرش) */
 (function(){
   if(window.__bidiDone) return; window.__bidiDone=1;
-  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,PRE:1,BDI:1,SVG:1};
+  var SVGNS='http://www.w3.org/2000/svg';
+  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,PRE:1,BDI:1,CODE:1};
   var RUN=/[("\u00ab]?[A-Za-z0-9][A-Za-z0-9 .,:;'\u2019()\[\]\/\-\u2013\u2014_+&#%"]{0,80}/g;
   function fix(t){
     if(!/[A-Za-z]/.test(t)) return t;
@@ -155,8 +156,12 @@
   }
   function walk(n){
     for(var c=n.firstChild;c;c=c.nextSibling){
-      if(c.nodeType===3){ if(/[A-Za-z]/.test(c.nodeValue)){ var s=document.createElement('span'); s.innerHTML=fix(c.nodeValue); c.parentNode.replaceChild(s,c); } }
-      else if(c.nodeType===1 && !SKIP[c.tagName]) walk(c);
+      if(c.nodeType===3){
+        if(/[A-Za-z]/.test(c.nodeValue)){
+          var s=document.createElement('span'); s.innerHTML=fix(c.nodeValue);
+          c.parentNode.replaceChild(s,c);
+        }
+      } else if(c.nodeType===1 && !SKIP[c.tagName] && c.namespaceURI!==SVGNS){ walk(c); }
     }
   }
   function run(){ try{ walk(document.querySelector('.app')||document.body); }catch(e){} }
