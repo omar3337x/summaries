@@ -212,3 +212,12 @@ html[data-theme="dark"] .x-side li.cur{background:#0f2f2c}
   .take,.disc{border-radius:clamp(8px,2.4vw,12px)}
   .slide{gap:0}
 }
+
+/* v9: index as a bottom sheet on mobile */
+@media (max-width:640px){
+  .x-side{top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;max-height:72vh;border-radius:18px 18px 0 0;transform:translateY(105%);box-shadow:0 -10px 30px rgba(0,0,0,.22);padding:14px 16px calc(20px + env(safe-area-inset-bottom))}
+  .x-side.on{transform:translateY(0)}
+  .x-side::before{content:"";display:block;width:44px;height:4px;border-radius:99px;background:#d5d7db;margin:0 auto 10px}
+  .x-side-h{position:sticky;top:0;background:#fff;padding-bottom:6px}
+  .x-side li a{padding:12px 6px}
+}
