@@ -170,8 +170,10 @@
 
 /* v13: لو محتوى الرسمة (SVG) بيخرج عن الـviewBox، وسّع الـviewBox بدل ما النص يطلع بره الشاشة */
 (function(){
-  function fix(){
-    var svgs=document.querySelectorAll('.slide svg');
+  function fixSlide(sl){
+    var svgs=sl.querySelectorAll('svg');
+    var was=sl.style.display;
+    if(getComputedStyle(sl).display==='none'){ sl.style.display='block'; }
     for(var i=0;i<svgs.length;i++){
       var s=svgs[i];
       if((s.getAttribute('class')||'').indexOf('ov')>-1) continue;
@@ -188,6 +190,11 @@
         s.setAttribute('viewBox', nx+' '+ny+' '+nw+' '+nh);
       }
     }
+    sl.style.display=was;
+  }
+  function fix(){
+    var sls=document.querySelectorAll('.slide');
+    for(var k=0;k<sls.length;k++){ try{ fixSlide(sls[k]); }catch(e){} }
   }
   function run(){ try{ fix(); }catch(e){} }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(run,150); }); else setTimeout(run,150);
