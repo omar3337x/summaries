@@ -81,3 +81,58 @@
 
 /* طبقة المذاكرة: ملف مستقل، بيتحمّل لوحده */
 (function(){var s=document.createElement('script');s.src='https://omar3337x.github.io/summaries/study.js';s.defer=true;document.head.appendChild(s);})();
+
+/* v9 — تجربة موبايل: سحب بالإصبع، شيت الفهرس من تحت، وكمّل من آخر صفحة */
+(function(){
+  var MOB = window.matchMedia('(max-width:640px)').matches;
+  if(!MOB) return;
+  function q(s){return document.querySelector(s);}
+  function btns(){
+    var all=[].slice.call(document.querySelectorAll('.nav .btn'));
+    var next=all.filter(function(b){return /التالي/.test(b.textContent);})[0];
+    var prev=all.filter(function(b){return /السابق/.test(b.textContent);})[0];
+    return {next:next,prev:prev};
+  }
+  function cur(){
+    var m=(location.hash||'').replace('#','');
+    var n=parseInt(m,10);
+    return isNaN(n)?0:n;
+  }
+  function go(n){
+    if(n<0) n=0;
+    location.hash=String(n);
+  }
+  /* 1) سحب بالإصبع */
+  var sx=0, sy=0, tracking=false;
+  document.addEventListener('touchstart', function(e){
+    if(e.touches.length!==1) return;
+    var t=e.touches[0];
+    if(t.clientY > window.innerHeight-90) return;      /* سيب شريط التنقل */
+    sx=t.clientX; sy=t.clientY; tracking=true;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(!tracking) return; tracking=false;
+    var t=e.changedTouches[0];
+    var dx=t.clientX-sx, dy=t.clientY-sy;
+    if(Math.abs(dx)<55 || Math.abs(dx)<Math.abs(dy)*1.4) return;
+    var b=btns();
+    if(dx<0){ if(b.next && !b.next.disabled) b.next.click(); }
+    else { if(b.prev && !b.prev.disabled) b.prev.click(); }
+  }, {passive:true});
+
+  /* 2) شيت الفهرس من تحت */
+  var st=document.createElement('style');
+  st.textContent='@media (max-width:640px){.x-side{top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;max-height:72vh;border-radius:18px 18px 0 0;transform:translateY(105%);box-shadow:0 -10px 30px rgba(0,0,0,.22);padding:14px 16px calc(20px + env(safe-area-inset-bottom))}.x-side.on{transform:translateY(0)}.x-side::before{content:"";display:block;width:44px;height:4px;border-radius:99px;background:#d5d7db;margin:0 auto 10px}}';
+  document.head.appendChild(st);
+
+  /* 3) كمّل من آخر صفحة */
+  var key='slide:'+location.pathname;
+  try{
+    var saved=parseInt(localStorage.getItem(key)||'-1',10);
+    if(saved>0 && cur()===0){ go(saved); }
+    window.addEventListener('hashchange', function(){
+      try{ localStorage.setItem(key, String(cur())); }catch(e){}
+    });
+    if(cur()>0){ try{ localStorage.setItem(key, String(cur())); }catch(e){} }
+  }catch(e){}
+})();
