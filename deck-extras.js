@@ -7,8 +7,10 @@
 
  /* ---------- الوضع الليلي ---------- */
  var saved=null; try{saved=localStorage.getItem('theme');}catch(e){}
- function applyTheme(t){ if(t) root.setAttribute('data-theme',t); else root.removeAttribute('data-theme'); }
- applyTheme(saved);
+function prefersDark(){ return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
+function applyTheme(t){ if(t) root.setAttribute('data-theme',t); else root.removeAttribute('data-theme'); }
+/* v13: لو مفيش اختيار محفوظ، نمشي على إعداد الجهاز بدل ما نفترض النهاري */
+applyTheme(saved || (prefersDark() ? 'dark' : null));
  var tbtn=document.createElement('button');
  tbtn.className='x-fab x-fab-theme'; tbtn.type='button'; tbtn.title='وضع ليلي/نهاري';
  tbtn.textContent=(root.getAttribute('data-theme')==='dark')?'☀':'🌙';
@@ -215,4 +217,85 @@
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',num); } else { num(); }
   setTimeout(num,600);
+})();
+
+/* v13 — الرسومات على الموبايل: نوسّع الـviewBox لو النص طالع بره،
+   ولو أصغر خط في الرسمة بيتعرض أقل من ~9.6px بنكبّر عرض الـsvg جوه حاوية بتتسحب أفقيًا
+   بدل ما نصغّر الرسمة لحد ما النص يبقى مش مقروء. كل سلايد بيتظبط أول ما يظهر. */
+(function(){
+  var MIN_PX = 9.6, MAX_RATIO = 2.4;
+  function mobile(){ return window.matchMedia('(max-width:700px)').matches; }
+  function fixSvg(svg){
+    if(svg.getAttribute('data-xfix') || svg.classList.contains('ov')) return;
+    if(svg.closest('.shot') || svg.closest('.frame')) return;
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    if(!vb || !vb.width) return;
+    var box = null;
+    [].forEach.call(svg.children, function(ch){
+      if(!ch.getBBox) return;
+      var b; try{ b = ch.getBBox(); }catch(e){ return; }
+      if(!b || (!b.width && !b.height)) return;
+      if(!box) box = {x0:b.x, y0:b.y, x1:b.x+b.width, y1:b.y+b.height};
+      else {
+        box.x0 = Math.min(box.x0, b.x); box.y0 = Math.min(box.y0, b.y);
+        box.x1 = Math.max(box.x1, b.x+b.width); box.y1 = Math.max(box.y1, b.y+b.height);
+      }
+    });
+    if(box){
+      var pad = 3;
+      var x0 = Math.min(vb.x, box.x0-pad), y0 = Math.min(vb.y, box.y0-pad);
+      var x1 = Math.max(vb.x+vb.width, box.x1+pad), y1 = Math.max(vb.y+vb.height, box.y1+pad);
+      if((x1-x0) > vb.width+0.6 || (y1-y0) > vb.height+0.6){
+        svg.setAttribute('viewBox', [Math.round(x0), Math.round(y0), Math.round(x1-x0), Math.round(y1-y0)].join(' '));
+      }
+    }
+    svg.setAttribute('data-xfix','1');
+    var rect = svg.getBoundingClientRect();
+    var ctm = svg.getScreenCTM();
+    if(!rect.width || !ctm || !ctm.a) return;
+    var minPx = Infinity;
+    [].forEach.call(svg.querySelectorAll('text'), function(t){
+      var f = parseFloat(getComputedStyle(t).fontSize);
+      if(f && f*ctm.a < minPx) minPx = f*ctm.a;
+    });
+    if(!isFinite(minPx) || minPx <= 0 || minPx >= MIN_PX) return;
+    var need = Math.round(rect.width * MIN_PX / minPx);
+    var w = Math.min(need, Math.round(rect.width * MAX_RATIO));
+    if(w <= rect.width + 2) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'x-fig';
+    wrap.setAttribute('data-scroll','1');
+    svg.parentNode.insertBefore(wrap, svg);
+    wrap.appendChild(svg);
+    svg.style.width = w + 'px';
+    svg.style.maxWidth = 'none';
+    svg.style.height = 'auto';
+    wrap.scrollLeft = 0;
+    if(wrap.scrollWidth > wrap.clientWidth + 4 && !svg.parentNode.parentNode.querySelector('.x-fig-h')){
+      var hint = document.createElement('p');
+      hint.className = 'x-fig-h';
+      hint.textContent = 'اسحب الرسمة أفقيًا ←';
+      wrap.parentNode.insertBefore(hint, wrap.nextSibling);
+      if(wrap.parentNode.classList) wrap.parentNode.classList.add('x-fighas');
+    }
+  }
+  function fixSlide(slide){
+    if(!slide || !mobile()) return;
+    [].forEach.call(slide.querySelectorAll('svg'), fixSvg);
+  }
+  function fixVisible(){
+    [].forEach.call(document.querySelectorAll('.slide.active'), fixSlide);
+  }
+  if(document.readyState === 'complete') setTimeout(fixVisible, 30);
+  else window.addEventListener('load', function(){ setTimeout(fixVisible, 30); });
+  try{
+    var mo = new MutationObserver(function(list){
+      list.forEach(function(m){
+        if(m.attributeName === 'class' && m.target.classList && m.target.classList.contains('active')){
+          setTimeout(function(){ fixSlide(m.target); }, 20);
+        }
+      });
+    });
+    [].forEach.call(document.querySelectorAll('.slide'), function(s){ mo.observe(s, {attributes:true, attributeFilter:['class']}); });
+  }catch(e){}
 })();
