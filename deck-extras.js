@@ -4,6 +4,8 @@
  var SITE='https://omar3337x.github.io/summaries/';
  var sid=window.SERIES_ID, myUrl=location.origin+location.pathname;
  var root=document.documentElement;
+ /* v14: صفحة من غير SERIES_ID مش هتعمل زرار قائمة، فمنحجزش له فراغ في شريط التنقل */
+ if(!sid) root.classList.add('x-nomenu');
 
  /* ---------- الوضع الليلي ---------- */
  var saved=null; try{saved=localStorage.getItem('theme');}catch(e){}
@@ -36,7 +38,7 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
 
  /* ---------- لايت بوكس للفريم ---------- */
  var lb=document.createElement('div'); lb.className='x-lightbox'; lb.setAttribute('aria-hidden','true');
- lb.innerHTML=' ';
+ lb.innerHTML='<img alt="">';
  lb.onclick=function(){lb.classList.remove('on');};
  document.body.appendChild(lb);
  document.addEventListener('click',function(e){
@@ -108,8 +110,11 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
  var sx=0, sy=0, tracking=false;
  document.addEventListener('touchstart', function(e){
  if(e.touches.length!==1) return;
+ if(!window.matchMedia('(max-width:640px)').matches) return;
  var t=e.touches[0];
  if(t.clientY > window.innerHeight-90) return; /* سيب شريط التنقل */
+ /* v14: السحب جوه رسمة بتتسحب أفقيًا أو الدرج أو اللايت بوكس مش تنقّل سلايد */
+ if(e.target && e.target.closest && e.target.closest('.x-fig,.x-side,.x-lightbox')) return;
  sx=t.clientX; sy=t.clientY; tracking=true;
  }, {passive:true});
  document.addEventListener('touchend', function(e){
@@ -157,13 +162,16 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
     });
   }
   function walk(n){
-    for(var c=n.firstChild;c;c=c.nextSibling){
+    /* v14: لازم ناخد الجار الجاي قبل ما نستبدل العقدة، وإلا الحلقة بتقف بعد أول عقدة نص */
+    for(var c=n.firstChild;c;){
+      var next=c.nextSibling;
       if(c.nodeType===3){
         if(/[A-Za-z]/.test(c.nodeValue)){
           var s=document.createElement('span'); s.innerHTML=fix(c.nodeValue);
           c.parentNode.replaceChild(s,c);
         }
       } else if(c.nodeType===1 && !SKIP[c.tagName] && c.namespaceURI!==SVGNS){ walk(c); }
+      c=next;
     }
   }
   function run(){ try{ walk(document.querySelector('.app')||document.body); }catch(e){} }
@@ -179,10 +187,25 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
     for(var i=0;i<svgs.length;i++){
       var s=svgs[i];
       if((s.getAttribute('class')||'').indexOf('ov')>-1) continue;
+      if(s.getAttribute('data-xfix')) continue; /* v14: متلمسش رسمة اتظبطت في المسار التاني */
       var vb=(s.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
       if(vb.length!==4||!vb[2]||!vb[3]) continue;
-      var b;
-      try{ b=s.getBBox(); }catch(e){ continue; }
+      /* v14: الحدود من النصوص بس. لو حسبناها على كل العناصر بنرفع القص
+         عن عناصر معمولة عمدًا بره الـviewBox (خلفيات/أسهم) وده رجرشن */
+      var b=null;
+      try{
+        var ts=s.querySelectorAll('text,tspan');
+        for(var j=0;j<ts.length;j++){
+          var bb=ts[j].getBBox();
+          if(!bb||(!bb.width&&!bb.height)) continue;
+          if(!b){ b={x:bb.x,y:bb.y,width:bb.width,height:bb.height}; }
+          else{
+            var rx=Math.max(b.x+b.width,bb.x+bb.width), ry=Math.max(b.y+b.height,bb.y+bb.height);
+            b.x=Math.min(b.x,bb.x); b.y=Math.min(b.y,bb.y);
+            b.width=rx-b.x; b.height=ry-b.y;
+          }
+        }
+      }catch(e){ continue; }
       if(!b||!b.width) continue;
       var x0=Math.min(vb[0],Math.floor(b.x)), y0=Math.min(vb[1],Math.floor(b.y));
       var x1=Math.max(vb[0]+vb[2],Math.ceil(b.x+b.width)), y1=Math.max(vb[1]+vb[3],Math.ceil(b.y+b.height));
@@ -231,7 +254,9 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
     var vb = svg.viewBox && svg.viewBox.baseVal;
     if(!vb || !vb.width) return;
     var box = null;
-    [].forEach.call(svg.children, function(ch){
+    /* v14: الحدود من النصوص بس — العناصر التزيينية اللي بره الـviewBox عمدًا
+       متخليش السكربت يكبرها (نفس سبب تعديل المسار التاني) */
+    [].forEach.call(svg.querySelectorAll('text,tspan'), function(ch){
       if(!ch.getBBox) return;
       var b; try{ b = ch.getBBox(); }catch(e){ return; }
       if(!b || (!b.width && !b.height)) return;
@@ -249,7 +274,10 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
         svg.setAttribute('viewBox', [Math.round(x0), Math.round(y0), Math.round(x1-x0), Math.round(y1-y0)].join(' '));
       }
     }
-    svg.setAttribute('data-xfix','1');
+    /* v14: منعلّمش الرسمة كـ"اتظبطت" قبل ما الويب فونت يتحمّل، لأن قياس حجم الخط
+       بيختلف قبل/بعد تحميل الخط فتتحسب عرض غلط */
+    var fontsReady = !(document.fonts && document.fonts.status !== 'loaded');
+    if(fontsReady) svg.setAttribute('data-xfix','1');
     var rect = svg.getBoundingClientRect();
     var ctm = svg.getScreenCTM();
     if(!rect.width || !ctm || !ctm.a) return;
@@ -288,6 +316,12 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
   }
   if(document.readyState === 'complete') setTimeout(fixVisible, 30);
   else window.addEventListener('load', function(){ setTimeout(fixVisible, 30); });
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ setTimeout(function(){
+      [].forEach.call(document.querySelectorAll('svg[data-xfix]'), function(s){ s.removeAttribute('data-xfix'); });
+      fixVisible();
+    }, 80); });
+  }
   try{
     var mo = new MutationObserver(function(list){
       list.forEach(function(m){
