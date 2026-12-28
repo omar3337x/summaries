@@ -311,3 +311,9 @@ html[data-theme="dark"] .x-fighas::after{background:linear-gradient(to right,rgb
 /* v13: نصوص SVG في صفحة RTL كانت بتترسم من نقطة الارتكاز للشمال، فتطلع بره الصناديق */
 .slide svg text{direction:ltr;unicode-bidi:isolate}
 html[data-theme="dark"] .slide > span{color:#8f98a3!important}
+
+/* v14: الصفحات اللي مفيهاش SERIES_ID ملهاش زرار قائمة (x-fab-menu)،
+   فمش منطقي نحجز له 56px يمين في شريط التنقل ونسيب فراغ ميت */
+@media (max-width:640px){
+ html.x-nomenu .nav{padding-right:8px!important}
+}
