@@ -294,7 +294,7 @@ main .slide{padding:0}
 
 /* v12: عزل الـbidi داخل SVG بـtspan كان بيخلي نص الكروت يختفي في كروم؛
    نرجّعه للسلوك الافتراضي ونسيب SVG من غير عزل */
-svg text tspan{unicode-bidi:normal!important;direction:inherit!important}
+svg text tspan{unicode-bidi:inherit!important;direction:inherit!important}
 
 /* v13: الرسومات اللي بتتصغّر أوي على الموبايل بتتكبّر لعرض مقروء وبتتسحب أفقيًا جوه الفيجور نفسها */
 .x-fig{max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;direction:ltr;position:relative}
@@ -309,11 +309,25 @@ html[data-theme="dark"] .x-fig::-webkit-scrollbar-thumb{background:#3a4149}
 html[data-theme="dark"] .x-fighas::after{background:linear-gradient(to right,rgba(0,0,0,0),var(--card))}
 
 /* v13: نصوص SVG في صفحة RTL كانت بتترسم من نقطة الارتكاز للشمال، فتطلع بره الصناديق */
-.slide svg text{direction:ltr;unicode-bidi:isolate}
+.slide svg text{direction:ltr;unicode-bidi:plaintext}
 html[data-theme="dark"] .slide > span{color:#8f98a3!important}
 
 /* v14: الصفحات اللي مفيهاش SERIES_ID ملهاش زرار قائمة (x-fab-menu)،
    فمش منطقي نحجز له 56px يمين في شريط التنقل ونسيب فراغ ميت */
 @media (max-width:640px){
  html.x-nomenu .nav{padding-right:8px!important}
+}
+
+/* v14: تحت 400px زرار القائمة بياخد min-width:44px من v8، فالـnav لازم يحجز 6+44+8 */
+@media (max-width:400px){
+ .nav{padding-right:58px!important}
+}
+
+/* v15: أزرار الموبايل (وضع ليلي / نسخ لينك / مذاكرة) بترجع كمجموعة صغيرة جوه الهيدر
+   بدل ما تطفو فوق النص، والأولوية للوضع الليلي */
+@media (max-width:640px){
+ .top-row{align-items:center}
+ .x-topctl{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-inline-start:4px}
+ .x-topctl .x-fab{display:flex!important;position:static!important;inset:auto!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;font-size:15px!important;border-radius:10px!important;box-shadow:none!important;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--ink)!important;z-index:auto!important}
+ html[data-theme="dark"] .x-topctl .x-fab{background:var(--soft)!important;border-color:var(--line)!important;color:var(--ink)!important}
 }
