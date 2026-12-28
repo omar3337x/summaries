@@ -203,3 +203,16 @@
   if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ setTimeout(run,60); }); }
   window.addEventListener('hashchange',function(){ setTimeout(run,400); });
 })();
+
+/* أرقام أسئلة الكويز: الصفحات القديمة كانت بتطبع حرف n مكان الرقم */
+(function(){
+  function num(){
+    var qs=document.querySelectorAll('.q');
+    for(var i=0;i<qs.length;i++){
+      var n=qs[i].querySelector('.q-num');
+      if(n && n.textContent.trim()!==String(i+1)) n.textContent=String(i+1);
+    }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',num); } else { num(); }
+  setTimeout(num,600);
+})();
