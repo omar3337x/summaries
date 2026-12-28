@@ -39,7 +39,9 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
  /* ---------- لايت بوكس للفريم ---------- */
  var lb=document.createElement('div'); lb.className='x-lightbox'; lb.setAttribute('aria-hidden','true');
  lb.innerHTML='<img alt="">';
- lb.onclick=function(){lb.classList.remove('on');};
+ function lbClose(){ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); }
+ lb.onclick=lbClose;
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape' && lb.classList.contains('on')) lbClose(); });
  document.body.appendChild(lb);
  document.addEventListener('click',function(e){
  var im=e.target.closest('figure.frame img, figure.frame .shot');
@@ -47,6 +49,7 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
  var img=im.tagName==='IMG'?im:im.querySelector('img');
  if(!img) return;
  lb.querySelector('img').src=img.currentSrc||img.src;
+ lb.setAttribute('aria-hidden','false');
  lb.classList.add('on'); e.preventDefault();
  });
 
@@ -79,7 +82,7 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
  document.body.appendChild(side);
  btn.onclick=function(){side.classList.toggle('on');};
  })
- .catch(function(){});
+ .catch(function(){ root.classList.add('x-nomenu'); });
  }
 })();
 
@@ -107,7 +110,14 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
  location.hash=String(n);
  }
  /* 1) سحب بالإصبع */
- var sx=0, sy=0, tracking=false;
+ var sx=0, sy=0, tracking=false, startIdx=0;
+ /* v15: صفحات كتير عندها هاندلر سحب خاص بيها؛ من غير الحارس ده السحبة الواحدة
+    بتنقل سلايدين (هاندلر الصفحة + ده). بنقيس رقم السلايد وقت اللمس ونقارنه وقت الرفع. */
+ function idx(){
+ var sl=[].slice.call(document.querySelectorAll('.slide'));
+ for(var i=0;i<sl.length;i++){ if(sl[i].classList.contains('active')) return i; }
+ return -1;
+ }
  document.addEventListener('touchstart', function(e){
  if(e.touches.length!==1) return;
  if(!window.matchMedia('(max-width:640px)').matches) return;
@@ -115,10 +125,11 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
  if(t.clientY > window.innerHeight-90) return; /* سيب شريط التنقل */
  /* v14: السحب جوه رسمة بتتسحب أفقيًا أو الدرج أو اللايت بوكس مش تنقّل سلايد */
  if(e.target && e.target.closest && e.target.closest('.x-fig,.x-side,.x-lightbox')) return;
- sx=t.clientX; sy=t.clientY; tracking=true;
+ sx=t.clientX; sy=t.clientY; tracking=true; startIdx=idx();
  }, {passive:true});
  document.addEventListener('touchend', function(e){
  if(!tracking) return; tracking=false;
+ if(idx()!==startIdx) return; /* الصفحة نفسها نقلت السلايد — مننقلش تاني */
  var t=e.changedTouches[0];
  var dx=t.clientX-sx, dy=t.clientY-sy;
  if(Math.abs(dx)<55 || Math.abs(dx)<Math.abs(dy)*1.4) return;
@@ -188,7 +199,9 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
       var s=svgs[i];
       if((s.getAttribute('class')||'').indexOf('ov')>-1) continue;
       if(s.getAttribute('data-xfix')) continue; /* v14: متلمسش رسمة اتظبطت في المسار التاني */
-      var vb=(s.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);
+      var vb0=s.getAttribute('data-vb0');
+      if(!vb0){ vb0=s.getAttribute('viewBox')||''; s.setAttribute('data-vb0',vb0); }
+      var vb=vb0.split(/[\s,]+/).map(Number);
       if(vb.length!==4||!vb[2]||!vb[3]) continue;
       /* v14: الحدود من النصوص بس. لو حسبناها على كل العناصر بنرفع القص
          عن عناصر معمولة عمدًا بره الـviewBox (خلفيات/أسهم) وده رجرشن */
@@ -251,6 +264,7 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
   function fixSvg(svg){
     if(svg.getAttribute('data-xfix') || svg.classList.contains('ov')) return;
     if(svg.closest('.shot') || svg.closest('.frame')) return;
+    var wrapEl=svg.closest('.x-fig'); /* v14: اتلفّت قبل كده — نعيد القياس بس، مفيش لف تاني */
     var vb = svg.viewBox && svg.viewBox.baseVal;
     if(!vb || !vb.width) return;
     var box = null;
@@ -290,6 +304,13 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
     var need = Math.round(rect.width * MIN_PX / minPx);
     var w = Math.min(need, Math.round(rect.width * MAX_RATIO));
     if(w <= rect.width + 2) return;
+    if(wrapEl){
+      svg.style.width = w + 'px';
+      svg.style.maxWidth = 'none';
+      svg.style.height = 'auto';
+      svg.setAttribute('data-xfix','1');
+      return;
+    }
     var wrap = document.createElement('div');
     wrap.className = 'x-fig';
     wrap.setAttribute('data-scroll','1');
@@ -318,6 +339,7 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
   else window.addEventListener('load', function(){ setTimeout(fixVisible, 30); });
   if(document.fonts && document.fonts.ready){
     document.fonts.ready.then(function(){ setTimeout(function(){
+      [].forEach.call(document.querySelectorAll('.x-fig > svg'), function(s){ s.style.width=''; s.style.maxWidth=''; });
       [].forEach.call(document.querySelectorAll('svg[data-xfix]'), function(s){ s.removeAttribute('data-xfix'); });
       fixVisible();
     }, 80); });
@@ -332,4 +354,27 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
     });
     [].forEach.call(document.querySelectorAll('.slide'), function(s){ mo.observe(s, {attributes:true, attributeFilter:['class']}); });
   }catch(e){}
+})();
+
+
+/* v15: على الموبايل بننقل أزرار الوضع الليلي/النسخ/المذاكرة جوه الهيدر
+   عشان تبقى متاحة من غير ما تطفو فوق النص. على الديسكتوب تفضل زي ما هي. */
+(function(){
+  var top=document.querySelector('.top-row'); if(!top) return;
+  var box=document.createElement('div'); box.className='x-topctl';
+  function mob(){ return window.matchMedia('(max-width:640px)').matches; }
+  function sync(){
+    var btns=[].slice.call(document.querySelectorAll('.x-fab-theme,.x-fab-copy,.x-fab-study'));
+    if(!btns.length) return;
+    if(mob()){
+      if(box.parentNode!==top) top.appendChild(box);
+      btns.forEach(function(b){ if(b.parentNode!==box) box.appendChild(b); });
+    } else {
+      var moved=false;
+      btns.forEach(function(b){ if(b.parentNode===box){ document.body.appendChild(b); moved=true; } });
+      if(moved && box.parentNode) box.remove();
+    }
+  }
+  sync(); setTimeout(sync,600); setTimeout(sync,1600); setTimeout(sync,3200);
+  window.addEventListener('resize',function(){ sync(); });
 })();
