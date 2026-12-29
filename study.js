@@ -70,7 +70,7 @@
   });
 
   var pbtn=document.createElement('button');
-  pbtn.className='x-fab x-fab-study'; pbtn.type='button'; pbtn.title='دفتر الأخطاء والإتقان'; pbtn.textContent='📕';
+  pbtn.className='x-fab x-fab-study'; pbtn.type='button'; pbtn.title='دفتر الأخطاء والإتقان'; pbtn.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.6 5.2 8.6 4.6 6.2 4.6H4v13.2h2.2c2.4 0 4.4.6 5.8 1.9 1.4-1.3 3.4-1.9 5.8-1.9H20V4.6h-2.2c-2.4 0-4.4.6-5.8 1.9z"/><path d="M12 6.5v13.2"/></svg>';
   document.body.appendChild(pbtn);
   var panel=document.createElement('div'); panel.className='x-panel'; panel.setAttribute('aria-hidden','true');
   panel.innerHTML='<div class="x-panel-b"></div>';
