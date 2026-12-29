@@ -13,24 +13,32 @@ function prefersDark(){ return !!(window.matchMedia && window.matchMedia('(prefe
 function applyTheme(t){ if(t) root.setAttribute('data-theme',t); else root.removeAttribute('data-theme'); }
 /* v13: لو مفيش اختيار محفوظ، نمشي على إعداد الجهاز بدل ما نفترض النهاري */
 applyTheme(saved || (prefersDark() ? 'dark' : null));
+ /* v17: أيقونات inline SVG بدل الإيموجي — مفيش اعتماد على خط إيموجي في الهيدر */
+ var ICON={
+  sun:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  link:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1"/></svg>',
+  check:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
+ };
  var tbtn=document.createElement('button');
  tbtn.className='x-fab x-fab-theme'; tbtn.type='button'; tbtn.title='وضع ليلي/نهاري';
- tbtn.textContent=(root.getAttribute('data-theme')==='dark')?'☀':'🌙';
+ tbtn.innerHTML=(root.getAttribute('data-theme')==='dark')?ICON.sun:ICON.moon;
  tbtn.onclick=function(){
  var cur=root.getAttribute('data-theme');
  var next = cur==='dark' ? 'light' : 'dark';
  applyTheme(next); try{localStorage.setItem('theme',next);}catch(e){}
- tbtn.textContent = next==='dark' ? '☀' : '🌙';
+ tbtn.innerHTML = next==='dark' ? ICON.sun : ICON.moon;
  };
  document.body.appendChild(tbtn);
 
  /* ---------- نسخ لينك السلايد ---------- */
  var cbtn=document.createElement('button');
  cbtn.className='x-fab x-fab-copy'; cbtn.type='button'; cbtn.title='انسخ لينك السلايد';
- cbtn.textContent='🔗';
+ cbtn.innerHTML=ICON.link;
  cbtn.onclick=function(){
  var link=location.origin+location.pathname+location.hash;
- var done=function(){cbtn.textContent='✓'; setTimeout(function(){cbtn.textContent='🔗';},1200);};
+ var done=function(){cbtn.innerHTML=ICON.check; setTimeout(function(){cbtn.innerHTML=ICON.link;},1200);};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){prompt('انسخ اللينك:',link);});}
  else{prompt('انسخ اللينك:',link);}
  };
@@ -59,7 +67,7 @@ applyTheme(saved || (prefersDark() ? 'dark' : null));
  .then(function(r){return r.json();})
  .then(function(s){
  var btn=document.createElement('button');
- btn.className='x-fab x-fab-menu'; btn.type='button'; btn.title='حلقات السلسلة'; btn.textContent='☰';
+ btn.className='x-fab x-fab-menu'; btn.type='button'; btn.title='حلقات السلسلة'; btn.innerHTML=ICON.menu;
  document.body.appendChild(btn);
  var side=document.createElement('aside'); side.className='x-side';
  var h=document.createElement('div'); h.className='x-side-h';
